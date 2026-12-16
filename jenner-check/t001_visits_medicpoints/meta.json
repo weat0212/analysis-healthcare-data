@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_visits_medicpoints",
+  "source_file": "Visits_MedicPoints.sas",
+  "source_blob_sha": "bd9e4120572854193f147c84545a61808ae7f8df",
+  "source_commit": "1195bf2b4788bc36e2807421b4e94c40b629113f",
+  "notes": "Total visits and medical points per person from monthly outpatient tables, inpatient table and enrolment; sample NHIRD-shaped tables stand in for the course data, libname paths point at the work library, and a cleanup step is appended"
+}

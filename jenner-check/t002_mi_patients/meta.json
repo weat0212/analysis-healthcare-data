@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_mi_patients",
+  "source_file": "MI.sas",
+  "source_blob_sha": "f261752e134399276b9e718b0346d2faa67cf9af",
+  "source_commit": "1195bf2b4788bc36e2807421b4e94c40b629113f",
+  "notes": "Identify acute MI (410) and other ischemic heart disease (411-414) patients from outpatient and inpatient tables; sample NHIRD-shaped tables stand in for the course data, libname paths point at the work library, and a cleanup step is appended"
+}
