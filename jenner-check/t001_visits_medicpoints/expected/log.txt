@@ -1,0 +1,1151 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample stand-ins for the NHIRD tables the script reads (the real tables are not in the repo) */
+5          libname Opdte (work);
+NOTE: Libref OPDTE was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_dbe881f996414883a4bbf4516f5a0ea9/work/4d4444a8-c335-4864-977a-362ce0893659
+6          libname Ipdte (work);
+NOTE: Libref IPDTE was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_dbe881f996414883a4bbf4516f5a0ea9/work/4d4444a8-c335-4864-977a-362ce0893659
+7          libname Enrol (work);
+NOTE: Libref ENROL was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_dbe881f996414883a4bbf4516f5a0ea9/work/4d4444a8-c335-4864-977a-362ce0893659
+8          libname Course (work);
+NOTE: Libref COURSE was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_dbe881f996414883a4bbf4516f5a0ea9/work/4d4444a8-c335-4864-977a-362ce0893659
+9
+10         %macro mkdata;
+11         	%do m=1 %to 12;
+12         		%let mm=%sysfunc(putn(&m,z2.));
+13         		data Opdte.h_nhi_opdte103&mm._10;
+14         			length id $4;
+15         			do i=1 to 4;
+16         				id=put(i+&m-1,z4.);
+17         				fee_ym="103&mm"; appl_type="1"; appl_date=20140100+&m; case_type="A1";
+18         				seq_no=i; hosp_id="H00"||put(i,1.);
+19         				t_dot=100*i+&m;
+20         				output;
+21         			end;
+22         			drop i;
+23         		run;
+24         		data Enrol.H_nhi_enrol103&mm;
+25         			length id $4;
+26         			do i=1 to 12;
+27         				id=put(i,z4.);
+28         				output;
+29         			end;
+30         			drop i;
+31         		run;
+32         	%end;
+33         %mend;
+34         %mkdata
+35
+36         data Ipdte.H_nhi_ipdte103;
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10301_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10301 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10302_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10302 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10303_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10303 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10304_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10304 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10305_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10305 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10306_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10306 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10307_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10307 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10308_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10308 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10309_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10309 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10310_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10310 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10311_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10311 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10312_10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set ENROL.H_NHI_ENROL10312 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37         	length id $4;
+38         	do i=1 to 6;
+39         		id=put(i*2,z4.);
+40         		med_dot=1000*i;
+41         		output;
+42         		if mod(i,2)=0 then do; med_dot=500; output; end;
+43         	end;
+44         	drop i;
+45         run;
+
+NOTE: The data set IPDTE.H_NHI_IPDTE103 has 9 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47         /*create library*/
+48         /* libname Opdte supplied by autoexec.sas */
+49         /* libname Ipdte supplied by autoexec.sas */
+50         /* libname Enrol supplied by autoexec.sas */
+51         /* libname Course supplied by autoexec.sas */
+52
+53         /*Note::*/
+54         /*OPDTE 1-12 month & only "10"*/
+55
+56         data year;
+57         	input year $ @@;
+58         	cards;
+60         	;
+61         run;
+
+NOTE: The data set WORK.YEAR has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63         data month;
+64         	input month $ @@;
+65         	cards;
+67         	;
+68         run;
+
+NOTE: The data set WORK.MONTH has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+69
+70         proc sql;
+71         	create table ym as
+72         	select *
+73         	from year, month;
+NOTE: The execution of this query involves performing one or more Cartesian product joins that can not be optimized.
+NOTE: Table WORK.YM created, with 12 rows and 2 columns.
+74         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+75
+76         data aa;
+77         	set ym;
+78         	no+1;
+79         run;
+
+NOTE: There were 12 observations read from the data set WORK.YM.
+NOTE: The data set WORK.AA has 12 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+80
+81
+82         /*Problem 1.	Do counting and calculating for how many times for inpatient and outpatient visits and how much for inpatient and outpatient total medical points.
+83         		請分別於門住診檔中計算門住診就醫次數及門住診總就醫點數。*/
+84
+85         /***************/
+86         /*OPDTE Dataset */
+87         /***************/
+88         %macro mv(x);
+89
+90         	data _null_;
+91         		set aa;
+92         		text='opdte.h_nhi_opdte'||trim(year)||trim(month)||"_10";
+93         		if no=&x then call symput('source',text);
+94         	run;
+95
+96         	data course.opdte&x;
+97         		set &source;
+98
+99         	proc sort data=course.opdte&x;
+100        		by fee_ym appl_type appl_date case_type seq_no hosp_id;
+101        	run;
+102
+103        %mend;
+104
+105
+106        %macro loop;
+107        	%do x=1 %to 12;
+108        	%mv(&x);
+109        	%end;
+110        %mend;
+111        %loop
+112
+113        /*Append datasets & sort*/
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10301_10.
+NOTE: The data set COURSE.OPDTE1 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE1.
+NOTE: The data set COURSE.OPDTE1 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10302_10.
+NOTE: The data set COURSE.OPDTE2 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE2.
+NOTE: The data set COURSE.OPDTE2 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10303_10.
+NOTE: The data set COURSE.OPDTE3 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE3.
+NOTE: The data set COURSE.OPDTE3 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10304_10.
+NOTE: The data set COURSE.OPDTE4 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE4.
+NOTE: The data set COURSE.OPDTE4 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10305_10.
+NOTE: The data set COURSE.OPDTE5 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE5.
+NOTE: The data set COURSE.OPDTE5 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10306_10.
+NOTE: The data set COURSE.OPDTE6 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE6.
+NOTE: The data set COURSE.OPDTE6 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10307_10.
+NOTE: The data set COURSE.OPDTE7 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE7.
+NOTE: The data set COURSE.OPDTE7 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10308_10.
+NOTE: The data set COURSE.OPDTE8 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE8.
+NOTE: The data set COURSE.OPDTE8 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10309_10.
+NOTE: The data set COURSE.OPDTE9 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE9.
+NOTE: The data set COURSE.OPDTE9 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10310_10.
+NOTE: The data set COURSE.OPDTE10 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE10.
+NOTE: The data set COURSE.OPDTE10 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10311_10.
+NOTE: The data set COURSE.OPDTE11 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE11.
+NOTE: The data set COURSE.OPDTE11 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set OPDTE.H_NHI_OPDTE10312_10.
+NOTE: The data set COURSE.OPDTE12 has 4 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE12.
+NOTE: The data set COURSE.OPDTE12 has 4 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+114        data course.opdte_all;
+115        	set course.opdte1-course.opdte12;
+116        run;
+
+NOTE: There were 4 observations read from the data set COURSE.OPDTE1.
+NOTE: There were 4 observations read from the data set COURSE.OPDTE2.
+NOTE: There were 4 observations read from the data set COURSE.OPDTE3.
+NOTE: There were 4 observations read from the data set COURSE.OPDTE4.
+NOTE: There were 4 observations read from the data set COURSE.OPDTE5.
+NOTE: There were 4 observations read from the data set COURSE.OPDTE6.
+NOTE: There were 4 observations read from the data set COURSE.OPDTE7.
+NOTE: There were 4 observations read from the data set COURSE.OPDTE8.
+NOTE: There were 4 observations read from the data set COURSE.OPDTE9.
+NOTE: There were 4 observations read from the data set COURSE.OPDTE10.
+NOTE: There were 4 observations read from the data set COURSE.OPDTE11.
+NOTE: There were 4 observations read from the data set COURSE.OPDTE12.
+NOTE: The data set COURSE.OPDTE_ALL has 48 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+117
+118        proc sort data=course.opdte_all;
+119        	by id;
+120        run;
+NOTE: There were 48 observations read from the data set COURSE.OPDTE_ALL.
+NOTE: The data set COURSE.OPDTE_ALL has 48 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121
+122        /*Counting obs by ID*/
+123        data course.opdte_all_visits;
+124        	set course.opdte_all;
+125            by ID;
+126            if first.ID then op_visits=1;
+127            else op_visits+1;
+128        run;
+
+NOTE: There were 48 observations read from the data set COURSE.OPDTE_ALL.
+NOTE: The data set COURSE.OPDTE_ALL_VISITS has 48 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+129
+130        /*Total medical points*/
+131        data course.opdte_all_visits_points;
+132        	set course.opdte_all_visits;
+133        	by id;
+134        	retain op_total_points;
+135        	op_total_points = op_total_points + t_dot;
+136        	if first.id then op_total_points = t_dot;
+137        run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 135:36
+
+NOTE: There were 48 observations read from the data set COURSE.OPDTE_ALL_VISITS.
+NOTE: The data set COURSE.OPDTE_ALL_VISITS_POINTS has 48 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+138
+139        /*Group up by last ID*/
+140        data course.opdte_all_visits_points;
+141        	set course.opdte_all_visits_points;
+142        	by id;
+143        	if last.id;
+144        run;
+
+NOTE: There were 48 observations read from the data set COURSE.OPDTE_ALL_VISITS_POINTS.
+NOTE: The data set COURSE.OPDTE_ALL_VISITS_POINTS has 15 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+145
+146
+147        /***************/
+148        /*IPDTE Dataset */
+149        /***************/
+150        data course.Ipdte;
+151        	set Ipdte.H_nhi_ipdte103;
+152        run;
+
+NOTE: There were 9 observations read from the data set IPDTE.H_NHI_IPDTE103.
+NOTE: The data set COURSE.IPDTE has 9 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+153
+154        /*Sort data by ID*/
+155        proc sort data=course.ipdte;
+156        	by ID;
+157        run;
+NOTE: There were 9 observations read from the data set COURSE.IPDTE.
+NOTE: The data set COURSE.IPDTE has 9 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+158
+159
+160        /*Counting obs by ID*/
+161        data course.ipdte_visits;
+162        	set course.ipdte;
+163            by ID;
+164            if first.ID then ip_visits=1;
+165            else ip_visits+1;
+166        run;
+
+NOTE: There were 9 observations read from the data set COURSE.IPDTE.
+NOTE: The data set COURSE.IPDTE_VISITS has 9 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+167
+168        /*Total medical points*/
+169        data course.ipdte_visits_points;
+170        	set course.ipdte_visits;
+171        	by id;
+172        	retain ip_total_points;
+173        	ip_total_points = ip_total_points + med_dot;
+174        	if first.id then ip_total_points = med_dot;
+175        run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 173:36
+
+NOTE: There were 9 observations read from the data set COURSE.IPDTE_VISITS.
+NOTE: The data set COURSE.IPDTE_VISITS_POINTS has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+176
+177        /*Group up by last ID*/
+178        data course.ipdte_visits_points;
+179        	set course.ipdte_visits_points;
+180        	by id;
+181        	if last.id;
+182        run;
+
+NOTE: There were 9 observations read from the data set COURSE.IPDTE_VISITS_POINTS.
+NOTE: The data set COURSE.IPDTE_VISITS_POINTS has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+183
+184
+185
+186        /*Problem 2.	Then, merge with ENROL file (notice: you need to group by person).
+187        		接著，請與承保檔歸人後合併。*/
+188
+189        /***************/
+190        /*ENROL Dataset */
+191        /***************/
+192
+193        %macro mv_id(x);
+194        	data _null_;
+195        		set aa;
+196
+197        		text='enrol.H_nhi_enrol'||trim(year)||trim(month);
+198        		if no=&x then call symput('source',text);
+199        	run;
+200
+201        	data course.enrol&x;
+202        		set &source;
+203
+204        	run;
+205        %mend;
+206
+207        %macro loop;
+208        	%do x=1 %to 12;
+209        	%mv_id(&x);
+210        	%end;
+211        %mend;
+212        %loop
+213
+214        /*Append 12 datasets into 1*/
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10301.
+NOTE: The data set COURSE.ENROL1 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10302.
+NOTE: The data set COURSE.ENROL2 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10303.
+NOTE: The data set COURSE.ENROL3 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10304.
+NOTE: The data set COURSE.ENROL4 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10305.
+NOTE: The data set COURSE.ENROL5 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10306.
+NOTE: The data set COURSE.ENROL6 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10307.
+NOTE: The data set COURSE.ENROL7 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10308.
+NOTE: The data set COURSE.ENROL8 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10309.
+NOTE: The data set COURSE.ENROL9 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10310.
+NOTE: The data set COURSE.ENROL10 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10311.
+NOTE: The data set COURSE.ENROL11 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set ENROL.H_NHI_ENROL10312.
+NOTE: The data set COURSE.ENROL12 has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+215        data course.enrol_all;
+216        	set course.enrol1-course.enrol12;
+217        run;
+
+NOTE: There were 12 observations read from the data set COURSE.ENROL1.
+NOTE: There were 12 observations read from the data set COURSE.ENROL2.
+NOTE: There were 12 observations read from the data set COURSE.ENROL3.
+NOTE: There were 12 observations read from the data set COURSE.ENROL4.
+NOTE: There were 12 observations read from the data set COURSE.ENROL5.
+NOTE: There were 12 observations read from the data set COURSE.ENROL6.
+NOTE: There were 12 observations read from the data set COURSE.ENROL7.
+NOTE: There were 12 observations read from the data set COURSE.ENROL8.
+NOTE: There were 12 observations read from the data set COURSE.ENROL9.
+NOTE: There were 12 observations read from the data set COURSE.ENROL10.
+NOTE: There were 12 observations read from the data set COURSE.ENROL11.
+NOTE: There were 12 observations read from the data set COURSE.ENROL12.
+NOTE: The data set COURSE.ENROL_ALL has 144 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+218
+219        /*Sort data by ID*/
+220        proc sort data=course.enrol_all;
+221        	by ID;
+222        run;
+NOTE: There were 100 observations read from the data set COURSE.ENROL_ALL.
+NOTE: The data set COURSE.ENROL_ALL has 100 observations and 1 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+223
+224        /*No repeat data*/
+225        proc sort data=course.enrol_all nodupkey;
+226        	by id;
+227        run;
+NOTE: There were 100 observations read from the data set COURSE.ENROL_ALL.
+NOTE: 88 observations with duplicate key values were deleted.
+NOTE: The data set COURSE.ENROL_ALL has 12 observations and 1 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+228
+229        /*merge ENROL with OPDETE & IPDTE*/
+230        data course.en_op_ip;
+231        	merge course.enrol_all(in=a) course.opdte_all_visits_points course.ipdte_visits_points;
+232        	by ID;
+233        	if a;
+234        run;
+
+NOTE: There were 12 observations read from the data set COURSE.ENROL_ALL.
+NOTE: There were 15 observations read from the data set COURSE.OPDTE_ALL_VISITS_POINTS.
+NOTE: There were 6 observations read from the data set COURSE.IPDTE_VISITS_POINTS.
+NOTE: The data set COURSE.EN_OP_IP has 12 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+235
+236        /*Missing value assign 0*/
+237        data course.en_op_ip;
+238        	set course.en_op_ip;
+239        	if ip_visits = . 				then ip_visits=0;
+240        	if op_visits = . 			then op_visits=0;
+241        	if ip_total_points= . 		then ip_total_points=0;
+242        	if op_total_points= . 	then op_total_points=0;
+243        run;
+
+NOTE: There were 12 observations read from the data set COURSE.EN_OP_IP.
+NOTE: The data set COURSE.EN_OP_IP has 12 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+244
+245
+246        /*Problem 3.	Do proc freq procedure for inpatient and outpatient visits.
+247        						使用proc freq呈現門住診就醫次數。*/
+248        title "Problem 3 - Display IPDTE & OPDTE visits";
+249        proc freq data = course.en_op_ip;
+250        	table ip_visits op_visits;
+251        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+252
+253        /*Problem 4.	Create another new variable called “TotalMedPoint,” (Total medial points). */
+254        data course.en_op_ip;
+255        	set course.en_op_ip;
+256        	TotalMedPoint = ip_total_points + op_total_points;
+257        run;
+
+NOTE: There were 12 observations read from the data set COURSE.EN_OP_IP.
+NOTE: The data set COURSE.EN_OP_IP has 12 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+258
+259        /*Problem 5.	Finally, finish the following table. (Notice: you many apply only one procedure to print the table out.)*/
+260        title "Problem 5 - Summary";
+261        	proc means data = course.en_op_ip;
+262        	var ip_visits op_visits TotalMedPoint ip_total_points op_total_points;
+263        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+264
+265
+266        /* jenner-check: drop the intermediate monthly tables so the run keeps its output small */
+267        proc datasets lib=work nolist;
+268        	delete opdte1-opdte12 enrol1-enrol12 h_nhi_:;
+269        quit;
+NOTE: Deleting WORK.OPDTE1 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE2 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE3 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE4 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE5 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE6 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE7 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE8 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE9 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE10 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE11 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE12 (memtype=DATA).
+NOTE: Deleting WORK.ENROL1 (memtype=DATA).
+NOTE: Deleting WORK.ENROL2 (memtype=DATA).
+NOTE: Deleting WORK.ENROL3 (memtype=DATA).
+NOTE: Deleting WORK.ENROL4 (memtype=DATA).
+NOTE: Deleting WORK.ENROL5 (memtype=DATA).
+NOTE: Deleting WORK.ENROL6 (memtype=DATA).
+NOTE: Deleting WORK.ENROL7 (memtype=DATA).
+NOTE: Deleting WORK.ENROL8 (memtype=DATA).
+NOTE: Deleting WORK.ENROL9 (memtype=DATA).
+NOTE: Deleting WORK.ENROL10 (memtype=DATA).
+NOTE: Deleting WORK.ENROL11 (memtype=DATA).
+NOTE: Deleting WORK.ENROL12 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10301 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10302 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10303 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10304 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10305 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10306 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10307 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10308 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10309 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10310 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10311 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_ENROL10312 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_IPDTE103 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10301_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10302_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10303_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10304_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10305_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10306_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10307_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10308_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10309_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10310_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10311_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10312_10 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+

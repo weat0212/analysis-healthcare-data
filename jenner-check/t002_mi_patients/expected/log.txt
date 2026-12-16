@@ -1,0 +1,1169 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample stand-ins for the NHIRD tables the script reads (the real tables are not in the repo) */
+5          libname Opdte (work);
+NOTE: Libref OPDTE was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_f3c8763d889b43f6be16356d5889a72a/work/46d62a07-02e9-4306-a7a6-1a9094d75483
+6          libname Ipdte (work);
+NOTE: Libref IPDTE was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_f3c8763d889b43f6be16356d5889a72a/work/46d62a07-02e9-4306-a7a6-1a9094d75483
+7          libname Enrol (work);
+NOTE: Libref ENROL was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_f3c8763d889b43f6be16356d5889a72a/work/46d62a07-02e9-4306-a7a6-1a9094d75483
+8          libname HW (work);
+NOTE: Libref HW was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_f3c8763d889b43f6be16356d5889a72a/work/46d62a07-02e9-4306-a7a6-1a9094d75483
+9
+10         %macro mkdata;
+11         	%do m=1 %to 12;
+12         		%let mm=%sysfunc(putn(&m,z2.));
+13         		data Opdte.h_nhi_opdte103&mm._10;
+14         			length id $4 ICD9CM_1-ICD9CM_3 $5;
+15         			do i=1 to 3;
+16         				id=put(i+&m-1,z4.);
+17         				ICD9CM_1="25000"; ICD9CM_2=""; ICD9CM_3="";
+18         				if mod(i+&m,4)=0 then ICD9CM_1="41011";
+19         				else if mod(i+&m,4)=1 then ICD9CM_2="4139";
+20         				else if mod(i+&m,4)=2 then ICD9CM_3="41401";
+21         				output;
+22         			end;
+23         			drop i;
+24         		run;
+25         	%end;
+26         %mend;
+27         %mkdata
+28
+29         data Ipdte.H_nhi_ipdte103;
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10301_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10302_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10303_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10304_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10305_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10306_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10307_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10308_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10309_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10310_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10311_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set OPDTE.H_NHI_OPDTE10312_10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30         	length id $4 ICD9CM_1-ICD9CM_5 $5;
+31         	do i=1 to 10;
+32         		id=put(i,z4.);
+33         		ICD9CM_1="4019"; ICD9CM_2=""; ICD9CM_3=""; ICD9CM_4=""; ICD9CM_5="";
+34         		if mod(i,5)=0 then ICD9CM_2="41001";
+35         		else if mod(i,5)=1 then ICD9CM_4="4111";
+36         		else if mod(i,5)=2 then ICD9CM_5="41400";
+37         		output;
+38         		if i<4 then output;
+39         	end;
+40         	drop i;
+41         run;
+
+NOTE: The data set IPDTE.H_NHI_IPDTE103 has 13 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         /*
+44         ██   ██ ██     ██ ██████
+45         ██   ██ ██     ██      ██
+46         ███████ ██  █  ██  █████
+47         ██   ██ ██ ███ ██      ██
+48         ██   ██  ███ ███  ██████
+49         */
+50
+51         /**************************************/
+52         /*Problem Topic: Myocardial infarction*/
+53         /**************************************/
+54
+55         /*create library*/
+56         /* libname Opdte supplied by autoexec.sas */
+57         /* libname Ipdte supplied by autoexec.sas */
+58         /* libname Enrol supplied by autoexec.sas */
+59         /* libname HW supplied by autoexec.sas */
+60
+61         /*Q2.Identify myocardial infarction (MI) patients: Based on lots of references, we could know that MI is divided by two types: acute myocardial infarction (ICD-9-CM 410) and other ischemic heart disease (ICD-9-CM 411-414). */
+62         /*Based on the OUTPATIENT and INPATIENT datasets, for each subtypes how many patients have been diagnosed in that subtype?*/
+63
+64         /*++++++++++HINT++++++++++*/
+65         /* 1. ICD by subtype*/
+66         /* 2. Retain -> last, ID (padding 0)*/
+67         /* 3. Identify MI -> Q3*/
+68         /* 4. Grouping by person*/
+69         /* 5. Freq*/
+70         /*++++++++++++++++++++++++*/
+71
+72         /*---------------*/
+73         /*-- IPDTE --*/
+74         /*---------------*/
+75         data HW.Ipdte410;
+76         	set Ipdte.H_nhi_ipdte103;
+77         	/*Find Acute myocardial infarction patients*/
+78         	where substr(ICD9CM_1,1,3) =
+79         	"410" |
+80         	 substr(ICD9CM_2,1,3) =
+81         	"410" |
+82         	 substr(ICD9CM_3,1,3) =
+83         	"410" |
+84         	 substr(ICD9CM_4,1,3) =
+85         	"410" |
+86         	 substr(ICD9CM_5,1,3) =
+87         	"410";
+88         run;
+
+NOTE: There were 2 observations read from the data set IPDTE.H_NHI_IPDTE103.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410') or 
+      (SUBSTR(ICD9CM_4, 1, 3)='410') or (SUBSTR(ICD9CM_5, 1, 3)='410');
+NOTE: The data set HW.IPDTE410 has 2 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+89         proc sort data=HW.ipdte410 nodupkey;
+90         	by id;
+91         run;
+NOTE: There were 2 observations read from the data set HW.IPDTE410.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set HW.IPDTE410 has 2 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92         /*OUTPUT=89*/
+93
+94         data HW.Ipdte411_414;
+95         	set Ipdte.H_nhi_ipdte103;
+96         	/*Find other ischemic heart disease patients*/
+97         	where substr(ICD9CM_1,1,3) in
+98         	("411","412","413","414") |
+99         	 substr(ICD9CM_2,1,3) in
+100        	("411","412","413","414") |
+101        	 substr(ICD9CM_3,1,3) in
+102        	("411","412","413","414") |
+103        	 substr(ICD9CM_4,1,3) in
+104        	("411","412","413","414") |
+105        	 substr(ICD9CM_5,1,3) in
+106        	("411","412","413","414");
+107        run;
+
+NOTE: There were 6 observations read from the data set IPDTE.H_NHI_IPDTE103.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_4, 1, 3) in ('411', '412', 
+      '413', '414') or SUBSTR(ICD9CM_5, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.IPDTE411_414 has 6 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+108        proc sort data=HW.ipdte411_414 nodupkey;
+109        	by id;
+110        run;
+NOTE: There were 6 observations read from the data set HW.IPDTE411_414.
+NOTE: 2 observations with duplicate key values were deleted.
+NOTE: The data set HW.IPDTE411_414 has 4 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111        /*OUTPUT=508*/
+112
+113        /*Calculate the amount*/
+114        data HW.ipdte_amount;
+115        	set Ipdte.H_nhi_ipdte103;
+116        run;
+
+NOTE: There were 13 observations read from the data set IPDTE.H_NHI_IPDTE103.
+NOTE: The data set HW.IPDTE_AMOUNT has 13 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117
+118        proc sort data = HW.ipdte_amount nodupkey;
+119        	by id;
+120        run;
+NOTE: There were 13 observations read from the data set HW.IPDTE_AMOUNT.
+NOTE: 3 observations with duplicate key values were deleted.
+NOTE: The data set HW.IPDTE_AMOUNT has 10 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121        /*Population Amount=8155*/
+122
+123        /*---------------*/
+124        /*-- OPDTE --*/
+125        /*---------------*/
+126        data year;
+127        input year $ @@;
+128        cards;
+130        ;
+131        run;
+
+NOTE: The data set WORK.YEAR has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132
+133        data month;
+134        input month $ @@;
+135        cards;
+137        ;
+138        run;
+
+NOTE: The data set WORK.MONTH has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139
+140        data group;
+141        input group $ @@;
+142        cards;
+144        ;
+145        run;
+
+NOTE: The data set WORK.GROUP has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+146
+147        proc sql;
+148        	create table ym as
+149        	select *
+150        	from year, month, group;
+NOTE: The execution of this query involves performing one or more Cartesian product joins that can not be optimized.
+NOTE: Table WORK.YM created, with 12 rows and 3 columns.
+151        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+152
+153        data aa;
+154        	set ym;
+155        	no+1;
+156        run;
+
+NOTE: There were 12 observations read from the data set WORK.YM.
+NOTE: The data set WORK.AA has 12 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+157
+158        %macro mv(x);
+159        	data _null_;
+160        		set aa;
+161        		text = 'opdte.H_nhi_opdte'|| trim(year) || trim(month) || "_" || trim(group);
+162        		if no= &x then call symput('source', text);
+163        	run;
+164
+165        	data HW.OIHDOpdte&x;
+166        		set &source;
+167        		/*Find the Other ischemic heart disease patients*/
+168        		where substr(ICD9CM_1,1,3) in
+169        		("411","412","413","414") |
+170        		 substr(ICD9CM_2,1,3) in
+171        		("411","412","413","414") |
+172        		  substr(ICD9CM_3,1,3) in
+173        		("411","412","413","414");
+174        	run;
+175
+176        	data HW.AMIOpdte&x;
+177        		set &source;
+178        		/*Find the Acute myocardial infarction patients*/
+179        		where substr(ICD9CM_1,1,3) = "410" |
+180        			substr(ICD9CM_2,1,3) = "410" |
+181        			substr(ICD9CM_3,1,3) = "410";
+182        	run;
+183        %mend;
+184
+185        %macro loop;
+186        	%do x=1 %to 12;
+187        	%mv(&x);
+188        	%end;
+189        %mend;
+190        %loop
+191
+192
+193        /*MERGE PART*/
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10301_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE1 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10301_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE1 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10302_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE2 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10302_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE2 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set OPDTE.H_NHI_OPDTE10303_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE3 has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10303_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE3 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set OPDTE.H_NHI_OPDTE10304_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE4 has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 0 observations read from the data set OPDTE.H_NHI_OPDTE10304_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE4 has 0 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10305_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE5 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10305_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE5 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10306_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE6 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10306_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE6 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set OPDTE.H_NHI_OPDTE10307_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE7 has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10307_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE7 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set OPDTE.H_NHI_OPDTE10308_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE8 has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 0 observations read from the data set OPDTE.H_NHI_OPDTE10308_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE8 has 0 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10309_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE9 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10309_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE9 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10310_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE10 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10310_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE10 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set OPDTE.H_NHI_OPDTE10311_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE11 has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set OPDTE.H_NHI_OPDTE10311_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE11 has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set OPDTE.H_NHI_OPDTE10312_10.
+      WHERE SUBSTR(ICD9CM_1, 1, 3) in ('411', '412', '413', '414') or SUBSTR(ICD9CM_2, 1, 3) in ('411', '412', '413', 
+      '414') or SUBSTR(ICD9CM_3, 1, 3) in ('411', '412', '413', '414');
+NOTE: The data set HW.OIHDOPDTE12 has 2 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 0 observations read from the data set OPDTE.H_NHI_OPDTE10312_10.
+      WHERE (SUBSTR(ICD9CM_1, 1, 3)='410') or (SUBSTR(ICD9CM_2, 1, 3)='410') or (SUBSTR(ICD9CM_3, 1, 3)='410');
+NOTE: The data set HW.AMIOPDTE12 has 0 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+194        /*Acute myocardial infarction Part*/
+195        data HW.OpdteAMI;
+196        	set HW.AMIOpdte1-HW.AMIOpdte12;
+197        run;
+
+NOTE: There were 1 observations read from the data set HW.AMIOPDTE1.
+NOTE: There were 1 observations read from the data set HW.AMIOPDTE2.
+NOTE: There were 1 observations read from the data set HW.AMIOPDTE3.
+NOTE: There were 0 observations read from the data set HW.AMIOPDTE4.
+NOTE: There were 1 observations read from the data set HW.AMIOPDTE5.
+NOTE: There were 1 observations read from the data set HW.AMIOPDTE6.
+NOTE: There were 1 observations read from the data set HW.AMIOPDTE7.
+NOTE: There were 0 observations read from the data set HW.AMIOPDTE8.
+NOTE: There were 1 observations read from the data set HW.AMIOPDTE9.
+NOTE: There were 1 observations read from the data set HW.AMIOPDTE10.
+NOTE: There were 1 observations read from the data set HW.AMIOPDTE11.
+NOTE: There were 0 observations read from the data set HW.AMIOPDTE12.
+NOTE: The data set HW.OPDTEAMI has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+198        /*OUTPUT=1305*/
+199
+200        /*Other ischemic heart disease Part*/
+201        data HW.OpdteOIHD;
+202        	set HW.OIHDOpdte1-HW.OIHDOpdte12;
+203        run;
+
+NOTE: There were 1 observations read from the data set HW.OIHDOPDTE1.
+NOTE: There were 1 observations read from the data set HW.OIHDOPDTE2.
+NOTE: There were 2 observations read from the data set HW.OIHDOPDTE3.
+NOTE: There were 2 observations read from the data set HW.OIHDOPDTE4.
+NOTE: There were 1 observations read from the data set HW.OIHDOPDTE5.
+NOTE: There were 1 observations read from the data set HW.OIHDOPDTE6.
+NOTE: There were 2 observations read from the data set HW.OIHDOPDTE7.
+NOTE: There were 2 observations read from the data set HW.OIHDOPDTE8.
+NOTE: There were 1 observations read from the data set HW.OIHDOPDTE9.
+NOTE: There were 1 observations read from the data set HW.OIHDOPDTE10.
+NOTE: There were 2 observations read from the data set HW.OIHDOPDTE11.
+NOTE: There were 2 observations read from the data set HW.OIHDOPDTE12.
+NOTE: The data set HW.OPDTEOIHD has 18 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+204        /*OUTPUT=28362*/
+205
+206        /*FILTERING PART*/
+207        proc sort data = HW.OpdteAMI nodupkey;
+208        	by id;
+209        run;
+NOTE: There were 9 observations read from the data set HW.OPDTEAMI.
+NOTE: 6 observations with duplicate key values were deleted.
+NOTE: The data set HW.OPDTEAMI has 3 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+210        /*OUTPUT=170*/
+211
+212        proc sort data = HW.OpdteOIHD nodupkey;
+213        	by id;
+214        run;
+NOTE: There were 18 observations read from the data set HW.OPDTEOIHD.
+NOTE: 11 observations with duplicate key values were deleted.
+NOTE: The data set HW.OPDTEOIHD has 7 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+215        /*OUTPUT=3842*/
+216
+217        /*Calculate the amount*/
+218        %macro mv(x);
+219        	data _null_;
+220        		set aa;
+221        		text = 'opdte.H_nhi_opdte'|| trim(year) || trim(month) || "_" || trim(group);
+222        		if no= &x then call symput('source', text);
+223        	run;
+224
+225        	data HW.Opdte&x;
+226        		set &source;
+227        	run;
+228        %mend;
+229
+230        %macro loop;
+231        	%do x=1 %to 12;
+232        	%mv(&x);
+233        	%end;
+234        %mend;
+235        %loop
+236
+237        data HW.opdte_amount;
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10301_10.
+NOTE: The data set HW.OPDTE1 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10302_10.
+NOTE: The data set HW.OPDTE2 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10303_10.
+NOTE: The data set HW.OPDTE3 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10304_10.
+NOTE: The data set HW.OPDTE4 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10305_10.
+NOTE: The data set HW.OPDTE5 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10306_10.
+NOTE: The data set HW.OPDTE6 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10307_10.
+NOTE: The data set HW.OPDTE7 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10308_10.
+NOTE: The data set HW.OPDTE8 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10309_10.
+NOTE: The data set HW.OPDTE9 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10310_10.
+NOTE: The data set HW.OPDTE10 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10311_10.
+NOTE: The data set HW.OPDTE11 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.AA.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set OPDTE.H_NHI_OPDTE10312_10.
+NOTE: The data set HW.OPDTE12 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+238        	set HW.Opdte1 - HW.Opdte12;
+239        run;
+
+NOTE: There were 3 observations read from the data set HW.OPDTE1.
+NOTE: There were 3 observations read from the data set HW.OPDTE2.
+NOTE: There were 3 observations read from the data set HW.OPDTE3.
+NOTE: There were 3 observations read from the data set HW.OPDTE4.
+NOTE: There were 3 observations read from the data set HW.OPDTE5.
+NOTE: There were 3 observations read from the data set HW.OPDTE6.
+NOTE: There were 3 observations read from the data set HW.OPDTE7.
+NOTE: There were 3 observations read from the data set HW.OPDTE8.
+NOTE: There were 3 observations read from the data set HW.OPDTE9.
+NOTE: There were 3 observations read from the data set HW.OPDTE10.
+NOTE: There were 3 observations read from the data set HW.OPDTE11.
+NOTE: There were 3 observations read from the data set HW.OPDTE12.
+NOTE: The data set HW.OPDTE_AMOUNT has 36 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+240
+241        proc sort data = HW.opdte_amount nodupkey;
+242        	by id;
+243        run;
+NOTE: There were 36 observations read from the data set HW.OPDTE_AMOUNT.
+NOTE: 22 observations with duplicate key values were deleted.
+NOTE: The data set HW.OPDTE_AMOUNT has 14 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+244        /*Population Amount=90423*/
+245
+246
+247        /*TOTAL*/
+248        /*NOTICE: Inpatient patients must have check Outpatient clinic first*/
+249        proc sql;
+250        	SELECT COUNT(*)
+251        	FROM HW.OpdteAMI AS op
+252        	LEFT JOIN HW.Ipdte410 AS ip
+253        	ON ip.ID = op.ID;
+254        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+255        /*OUTPUT:170*/
+256
+257        proc sql;
+258        	SELECT COUNT(*)
+259        	FROM HW.OpdteOIHD AS op
+260        	LEFT JOIN HW.Ipdte411_414 AS ip
+261        	ON ip.ID = op.ID;
+262        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+263        /*OUTPUT:3842*/
+264
+265
+266        /*Q3.  Based on Q2, you should notice that MI could be divided by two categories. Therefore, please sum up them. How many patients have been diagnosed as MI?*/
+267        /*Total: _____ patients have been diagnosed as MI*/
+268
+269        data HW.MI_Patient_ip;
+270        	set HW.Ipdte410 HW.Ipdte411_414;
+271        run;
+
+NOTE: There were 2 observations read from the data set HW.IPDTE410.
+NOTE: There were 4 observations read from the data set HW.IPDTE411_414.
+NOTE: The data set HW.MI_PATIENT_IP has 6 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+272
+273        proc sort data = HW.MI_Patient_ip nodupkey;
+274        	by id;
+275        run;
+NOTE: There were 6 observations read from the data set HW.MI_PATIENT_IP.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set HW.MI_PATIENT_IP has 6 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+276        /*OUTPUT:529*/
+277
+278        data HW.MI_Patient_op;
+279        	set HW.Opdteami HW.Opdteoihd;
+280        run;
+
+NOTE: There were 3 observations read from the data set HW.OPDTEAMI.
+NOTE: There were 7 observations read from the data set HW.OPDTEOIHD.
+NOTE: The data set HW.MI_PATIENT_OP has 10 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+281        proc sort data = HW.MI_Patient_op nodupkey;
+282        	by id;
+283        run;
+NOTE: There were 10 observations read from the data set HW.MI_PATIENT_OP.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set HW.MI_PATIENT_OP has 10 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+284        /*OUTPUT:3914*/
+285
+286        /*NOTICE: Inpatient patients must have check Outpatient clinic first*/
+287        proc sql;
+288        	SELECT COUNT(*)
+289        	FROM HW.MI_Patient_op AS op
+290        	LEFT JOIN HW.MI_Patient_ip AS ip
+291        	ON ip.ID = op.ID;
+292        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+293        /*OUTPUT:3914*/
+294
+295
+296        /* jenner-check: drop the intermediate monthly tables so the run keeps its output small */
+297        proc datasets lib=work nolist;
+298        	delete AMIOpdte1-AMIOpdte12 OIHDOpdte1-OIHDOpdte12 Opdte1-Opdte12 h_nhi_:;
+299        quit;
+NOTE: Deleting WORK.AMIOPDTE1 (memtype=DATA).
+NOTE: Deleting WORK.AMIOPDTE2 (memtype=DATA).
+NOTE: Deleting WORK.AMIOPDTE3 (memtype=DATA).
+NOTE: Deleting WORK.AMIOPDTE4 (memtype=DATA).
+NOTE: Deleting WORK.AMIOPDTE5 (memtype=DATA).
+NOTE: Deleting WORK.AMIOPDTE6 (memtype=DATA).
+NOTE: Deleting WORK.AMIOPDTE7 (memtype=DATA).
+NOTE: Deleting WORK.AMIOPDTE8 (memtype=DATA).
+NOTE: Deleting WORK.AMIOPDTE9 (memtype=DATA).
+NOTE: Deleting WORK.AMIOPDTE10 (memtype=DATA).
+NOTE: Deleting WORK.AMIOPDTE11 (memtype=DATA).
+NOTE: Deleting WORK.AMIOPDTE12 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE1 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE2 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE3 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE4 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE5 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE6 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE7 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE8 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE9 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE10 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE11 (memtype=DATA).
+NOTE: Deleting WORK.OIHDOPDTE12 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE1 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE2 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE3 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE4 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE5 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE6 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE7 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE8 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE9 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE10 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE11 (memtype=DATA).
+NOTE: Deleting WORK.OPDTE12 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_IPDTE103 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10301_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10302_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10303_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10304_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10305_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10306_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10307_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10308_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10309_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10310_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10311_10 (memtype=DATA).
+NOTE: Deleting WORK.H_NHI_OPDTE10312_10 (memtype=DATA).
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+

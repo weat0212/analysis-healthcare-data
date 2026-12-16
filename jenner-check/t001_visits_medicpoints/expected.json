@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-16T09:51:36.682470Z",
+  "_captured_run_id": "r_dbe881f996414883a4bbf4516f5a0ea9",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set OPDTE.H_NHI_OPDTE10301_10 has 4 observations and 8 variables.",
+    "NOTE: The data set ENROL.H_NHI_ENROL10301 has 12 observations and 1 variables.",
+    "NOTE: The data set OPDTE.H_NHI_OPDTE10302_10 has 4 observations and 8 variables.",
+    "NOTE: The data set ENROL.H_NHI_ENROL10302 has 12 observations and 1 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
